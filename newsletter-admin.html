@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter Admin - Nauvoo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        .admin-header h1 {
+            color: #ff6b35;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-header p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #ff6b35;
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #f7931e, #ff6b35);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #333;
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            padding: 12px 16px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .subscribers-table {
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .subscribers-table th,
+        .subscribers-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .subscribers-table th {
+            background: #0f0f0f;
+            color: #ff6b35;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subscribers-table tr:hover {
+            background: #2a2a2a;
+        }
+
+        .subscriber-email {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .subscriber-date {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .subscriber-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn-remove {
+            background: #f44336;
+            color: white;
+        }
+
+        .action-btn-remove:hover {
+            background: #d32f2f;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #ccc;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            z-index: 10000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.success {
+            background: #4CAF50;
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 1rem;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: auto;
+            }
+
+            .subscribers-table {
+                font-size: 0.9rem;
+            }
+
+            .subscribers-table th,
+            .subscribers-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-envelope"></i> Newsletter Admin</h1>
+            <p>Manage your newsletter subscribers and track engagement</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalSubscribers">0</div>
+                <div class="stat-label">Total Subscribers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="newThisMonth">0</div>
+                <div class="stat-label">New This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeSubscribers">0</div>
+                <div class="stat-label">Active Subscribers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unsubscribed">0</div>
+                <div class="stat-label">Unsubscribed</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search subscribers by email...">
+            <button class="btn btn-primary" onclick="exportSubscribers()">
+                <i class="fas fa-download"></i> Export CSV
+            </button>
+            <button class="btn btn-secondary" onclick="refreshData()">
+                <i class="fas fa-sync"></i> Refresh
+            </button>
+            <button class="btn btn-danger" onclick="clearAllSubscribers()">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+        </div>
+
+        <div class="subscribers-table">
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Subscribed Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="subscribersTableBody">
+                    <!-- Subscribers will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Newsletter Admin JavaScript
+        let subscribers = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubscribers();
+            setupSearch();
+        });
+
+        function loadSubscribers() {
+            // Load from localStorage (replace with actual backend call)
+            subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
+            updateStats();
+            renderSubscribersTable();
+        }
+
+        function updateStats() {
+            const total = subscribers.length;
+            const now = new Date();
+            const thisMonth = subscribers.filter(sub => {
+                // For demo purposes, we'll assume all are from this month
+                // In real implementation, you'd check actual dates
+                return true;
+            }).length;
+
+            document.getElementById('totalSubscribers').textContent = total;
+            document.getElementById('newThisMonth').textContent = thisMonth;
+            document.getElementById('activeSubscribers').textContent = total;
+            document.getElementById('unsubscribed').textContent = '0';
+        }
+
+        function renderSubscribersTable() {
+            const tbody = document.getElementById('subscribersTableBody');
+            
+            if (subscribers.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <h3>No subscribers yet</h3>
+                            <p>Subscribers will appear here once they sign up for your newsletter.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = subscribers.map((email, index) => `
+                <tr>
+                    <td class="subscriber-email">${email}</td>
+                    <td class="subscriber-date">${new Date().toLocaleDateString()}</td>
+                    <td><span style="color: #4CAF50;">Active</span></td>
+                    <td class="subscriber-actions">
+                        <button class="action-btn action-btn-remove" onclick="removeSubscriber(${index})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function setupSearch() {
+            const searchBox = document.getElementById('searchBox');
+            searchBox.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const filteredSubscribers = subscribers.filter(email => 
+                    email.toLowerCase().includes(searchTerm)
+                );
+                renderFilteredSubscribers(filteredSubscribers);
+            });
+        }
+
+        function renderFilteredSubscribers(filteredSubscribers) {
+            const tbody = document.getElementById('subscribersTableBody');
+            
+            if (filteredSubscribers.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>No matches found</h3>
+                            <p>Try adjusting your search terms.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filteredSubscribers.map((email, index) => `
+                <tr>
+                    <td class="subscriber-email">${email}</td>
+                    <td class="subscriber-date">${new Date().toLocaleDateString()}</td>
+                    <td><span style="color: #4CAF50;">Active</span></td>
+                    <td class="subscriber-actions">
+                        <button class="action-btn action-btn-remove" onclick="removeSubscriberByEmail('${email}')">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function removeSubscriber(index) {
+            if (confirm('Are you sure you want to remove this subscriber?')) {
+                subscribers.splice(index, 1);
+                localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
+                updateStats();
+                renderSubscribersTable();
+                showNotification('Subscriber removed successfully', 'success');
+            }
+        }
+
+        function removeSubscriberByEmail(email) {
+            if (confirm(`Are you sure you want to remove ${email}?`)) {
+                subscribers = subscribers.filter(sub => sub !== email);
+                localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
+                updateStats();
+                renderSubscribersTable();
+                showNotification('Subscriber removed successfully', 'success');
+            }
+        }
+
+        function exportSubscribers() {
+            const csvContent = 'data:text/csv;charset=utf-8,' + 
+                'Email,Subscribed Date,Status\n' + 
+                subscribers.map(email => `${email},${new Date().toLocaleDateString()},Active`).join('\n');
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `newsletter_subscribers_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Subscribers exported successfully', 'success');
+        }
+
+        function refreshData() {
+            loadSubscribers();
+            showNotification('Data refreshed', 'success');
+        }
+
+        function clearAllSubscribers() {
+            if (confirm('Are you sure you want to remove ALL subscribers? This action cannot be undone.')) {
+                subscribers = [];
+                localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
+                updateStats();
+                renderSubscribersTable();
+                showNotification('All subscribers removed', 'success');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Backend integration functions (uncomment to use)
+        /*
+        async function loadSubscribersFromBackend() {
+            try {
+                const response = await fetch('newsletter-admin-api.php');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    subscribers = data.subscribers;
+                    updateStats();
+                    renderSubscribersTable();
+                } else {
+                    showNotification('Failed to load subscribers', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading subscribers:', error);
+                showNotification('Network error', 'error');
+            }
+        }
+
+        async function removeSubscriberFromBackend(email) {
+            try {
+                const response = await fetch('newsletter-admin-api.php', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                if (response.ok) {
+                    loadSubscribersFromBackend();
+                    showNotification('Subscriber removed successfully', 'success');
+                } else {
+                    showNotification('Failed to remove subscriber', 'error');
+                }
+            } catch (error) {
+                console.error('Error removing subscriber:', error);
+                showNotification('Network error', 'error');
+            }
+        }
+        */
+    </script>
+</body>
+</html>
+
